@@ -63,16 +63,17 @@ function ResultadosPorPergunta({ resultados, perguntas }: { resultados: Resultad
               {itens.map((item, indice) => (
                 <li
                   key={`${item.perguntaId}-${item.alternativa}`}
-                  className="entrar-em-cascata grid grid-cols-[minmax(110px,180px)_1fr_auto] items-center gap-3 text-sm"
+                  className="entrar-em-cascata grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 text-sm sm:grid-cols-[minmax(110px,180px)_1fr_auto] sm:gap-y-3"
                   style={{ '--ordem': indice } as React.CSSProperties}
                 >
                   <span className="font-medium">{item.alternativa}</span>
                   {item.unidade === 'PERCENTUAL' ? (
-                    <span className="h-3 overflow-hidden rounded-full bg-cinza-100" aria-hidden="true">
+                    // No celular a barra desce para a linha de baixo, na largura toda: espremida entre o nome e o valor, ela ficava com 24 px.
+                    <span className="h-3 overflow-hidden rounded-full bg-cinza-100 max-sm:order-last max-sm:col-span-2" aria-hidden="true">
                       <span className="block h-full rounded-full bg-secao" style={{ width: `${Math.max(0, Math.min(100, item.valor))}%` }} />
                     </span>
                   ) : (
-                    <span aria-hidden="true" />
+                    <span aria-hidden="true" className="max-sm:hidden" />
                   )}
                   <span className="w-20 text-right font-semibold">{valor(item)}</span>
                 </li>
@@ -438,9 +439,9 @@ function PerfilDoPublico({ parceriaId, rbs }: { parceriaId: number; rbs: boolean
                     {linhas.map((linha, indice) => {
                       const geral = dado.geral.find((item) => item.dimensao === dimensao && item.categoria === linha.categoria)
                       return (
-                        <li key={linha.categoria} className="entrar-em-cascata grid grid-cols-[minmax(90px,140px)_1fr_auto] items-center gap-3 text-sm" style={{ '--ordem': indice } as React.CSSProperties}>
+                        <li key={linha.categoria} className="entrar-em-cascata grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 text-sm sm:grid-cols-[minmax(90px,140px)_1fr_auto] sm:gap-y-3" style={{ '--ordem': indice } as React.CSSProperties}>
                           <span className="font-medium">{linha.categoria}</span>
-                          <span className="flex flex-col gap-1" aria-hidden="true">
+                          <span className="flex flex-col gap-1 max-sm:order-last max-sm:col-span-2" aria-hidden="true">
                             <span className="h-2.5 overflow-hidden rounded-full bg-cinza-100">
                               <span className="block h-full rounded-full bg-secao transition-[width] duration-(--duracao-longa)" style={{ width: `${Math.min(100, linha.valor)}%` }} />
                             </span>
