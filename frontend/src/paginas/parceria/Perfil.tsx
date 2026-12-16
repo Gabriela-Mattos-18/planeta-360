@@ -16,6 +16,7 @@ import {
 import { useDados } from '../../api/useDados'
 import { Aviso } from '../../componentes/Aviso'
 import { Botao, usarFeito } from '../../componentes/Botao'
+import { Confirmacao } from '../../componentes/Confirmacao'
 import { usarToast } from '../../componentes/Toast'
 import { CabecalhoSecao } from '../../componentes/CabecalhoSecao'
 import { Campo, focarPrimeiroErro } from '../../componentes/Campo'
@@ -246,6 +247,7 @@ function AcessosRbs({ parceriaId }: { parceriaId: number }) {
   const [falha, setFalha] = useState<string | null>(null)
   const [enviando, setEnviando] = useState(false)
   const [codigo, setCodigo] = useState<EmailAutorizado | null>(null)
+  const [revogando, setRevogando] = useState<EmailAutorizado | null>(null)
 
   async function autorizar(evento: FormEvent) {
     evento.preventDefault()
@@ -268,9 +270,10 @@ function AcessosRbs({ parceriaId }: { parceriaId: number }) {
     }
   }
 
-  async function revogar(item: EmailAutorizado) {
+  async function revogar() {
     // [PERMISSAO] Revogar tira o acesso na hora, até de quem está logado.
-    if (!window.confirm(`Revogar o acesso de ${item.email}? A pessoa perde o acesso imediatamente.`)) return
+    const item = revogando
+    if (!item) return
     try {
       await revogarEmail(parceriaId, item.id)
       // O código mostrado para esse e-mail foi invalidado junto: tirar da tela para ninguém repassar.
@@ -278,6 +281,8 @@ function AcessosRbs({ parceriaId }: { parceriaId: number }) {
       emails.recarregar()
     } catch (falhaApi) {
       setFalha(falhaApi instanceof ErroApi ? falhaApi.message : 'Não foi possível revogar.')
+    } finally {
+      setRevogando(null)
     }
   }
 
@@ -335,7 +340,7 @@ function AcessosRbs({ parceriaId }: { parceriaId: number }) {
                         </button>
                       )}
                       {/* Cada linha repete os botões: o nome acessível diz de qual e-mail é (U16). */}
-                      <button type="button" className="text-[#c8203f] hover:underline" aria-label={`Revogar ${item.email}`} onClick={() => revogar(item)}>
+                      <button type="button" className="text-[#c8203f] hover:underline" aria-label={`Revogar ${item.email}`} onClick={() => setRevogando(item)}>
                         Revogar
                       </button>
                     </div>
@@ -345,6 +350,19 @@ function AcessosRbs({ parceriaId }: { parceriaId: number }) {
           />
         )}
       </Carregando>
+      <Confirmacao
+        aberto={revogando !== null}
+        titulo="Revogar este acesso?"
+        confirmar="Revogar acesso"
+        icone="ri-forbid-line"
+        aoConfirmar={revogar}
+        aoFechar={() => setRevogando(null)}
+      >
+        <p>
+          <span className="font-semibold text-tinta [overflow-wrap:anywhere]">{revogando?.email}</span> perde o acesso imediatamente,
+          mesmo que esteja com o portal aberto. Para voltar, autorize o e-mail de novo.
+        </p>
+      </Confirmacao>
     </Cartao>
   )
 }
