@@ -43,6 +43,29 @@ const NOME_DO_PROVEDOR: Record<NomeDoProvedor, string> = { llm: 'Modelo de lingu
 
 const ORIGEM: Record<EstadoDoProvedor['origem'], string> = { AMBIENTE: 'Variáveis da API', DEBUG: 'Chave posta pela tela', NENHUM: 'Sem chave' }
 
+// A API manda o ponto do JEV, o modo e o estado do disjuntor em código ("intencao", "SOMBRA", "MEIO_ABERTO"): a tela mostra o nome.
+const NOME_DO_PONTO: Record<string, string> = {
+  intencao: 'Intenção',
+  cartao: 'Cartão',
+  fontes: 'Fontes',
+  resposta: 'Resposta',
+  coerencia: 'Coerência',
+  lacunas: 'Lacunas',
+  arquivo_destino: 'Destino do arquivo',
+}
+const NOME_DO_MODO: Record<string, string> = { DESLIGADO: 'Desligado', SOMBRA: 'Sombra (só observa)', ATIVO: 'Ativo' }
+const NOME_DO_DISJUNTOR: Record<string, string> = {
+  FECHADO: 'Fechado (chamadas passam)',
+  ABERTO: 'Aberto (chamadas paradas)',
+  MEIO_ABERTO: 'Meio aberto (testando a volta)',
+  DESLIGADO: 'Desligado',
+}
+/** Código que a tela ainda não conhece sai legível ("novo_ponto" vira "Novo ponto"), em vez do código cru. */
+const nomeDe = (nomes: Record<string, string>, codigo: string) => {
+  const legivel = codigo.replace(/_/g, ' ').toLowerCase()
+  return nomes[codigo] ?? nomes[codigo.toUpperCase()] ?? legivel.charAt(0).toUpperCase() + legivel.slice(1)
+}
+
 const RESULTADOS = [
   { codigo: 'OK', nome: 'OK' },
   { codigo: 'RECUSADO', nome: 'Recusado' },
@@ -196,10 +219,10 @@ function CartaoDoProvedor({ provedor }: { provedor: EstadoDoProvedor }) {
         <LinhaDoProvedor rotulo="Modelo">{provedor.modelo ?? '—'}</LinhaDoProvedor>
         <LinhaDoProvedor rotulo="Endereço">{provedor.baseUrl ?? '—'}</LinhaDoProvedor>
         <LinhaDoProvedor rotulo="Fim da chave">{provedor.finalDaChave ? `…${provedor.finalDaChave}` : '—'}</LinhaDoProvedor>
-        {provedor.modo && <LinhaDoProvedor rotulo="Modo">{provedor.modo}</LinhaDoProvedor>}
+        {provedor.modo && <LinhaDoProvedor rotulo="Modo">{nomeDe(NOME_DO_MODO, provedor.modo)}</LinhaDoProvedor>}
         {provedor.pontos?.map((ponto) => (
-          <LinhaDoProvedor key={ponto.ponto} rotulo={`Ponto ${ponto.ponto}`}>
-            {ponto.modo} · limiar {ponto.limiar}
+          <LinhaDoProvedor key={ponto.ponto} rotulo={`Ponto: ${nomeDe(NOME_DO_PONTO, ponto.ponto)}`}>
+            {nomeDe(NOME_DO_MODO, ponto.modo)} · limiar {numero(ponto.limiar)}
           </LinhaDoProvedor>
         ))}
         <LinhaDoProvedor rotulo="Chamadas em 24 h">{numero(provedor.chamadas24h)}</LinhaDoProvedor>
@@ -207,7 +230,7 @@ function CartaoDoProvedor({ provedor }: { provedor: EstadoDoProvedor }) {
         <LinhaDoProvedor rotulo="Latência p50 e p95">
           {provedor.latenciaP50Ms === null ? '—' : `${duracao(provedor.latenciaP50Ms)} · ${duracao(provedor.latenciaP95Ms ?? provedor.latenciaP50Ms)}`}
         </LinhaDoProvedor>
-        {provedor.disjuntor && <LinhaDoProvedor rotulo="Disjuntor">{provedor.disjuntor}</LinhaDoProvedor>}
+        {provedor.disjuntor && <LinhaDoProvedor rotulo="Disjuntor">{nomeDe(NOME_DO_DISJUNTOR, provedor.disjuntor)}</LinhaDoProvedor>}
       </dl>
       <Botao type="button" variante="secundario" carregando={testando} onClick={testar}>
         Testar conexão
@@ -281,7 +304,7 @@ export function AtlasRbs() {
               Prazos
             </Chip>
             {comDiagnostico && (
-              <Chip icone="ri-bug-line" onClick={() => mudar('aba', 'turnos')}>
+              <Chip icone="ri-pulse-line" onClick={() => mudar('aba', 'turnos')}>
                 Diagnóstico
               </Chip>
             )}
@@ -323,8 +346,7 @@ export function AtlasRbs() {
               '← Voltar ao Atlas'
             ) : (
               <>
-                <i className="ri-bug-line" aria-hidden="true" /> Diagnóstico
-                <span className="rounded-full bg-cinza-100 px-1.5 py-0.5 text-[10px] font-bold tracking-wide uppercase">debug</span>
+                <i className="ri-pulse-line" aria-hidden="true" /> Diagnóstico
               </>
             )}
           </button>
