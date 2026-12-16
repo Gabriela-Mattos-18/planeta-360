@@ -163,6 +163,9 @@ export const listarRejeicoes = (cargaId: number, pagina = 0) =>
   pedir<Pagina<Rejeicao>>(`/cargas/${cargaId}/rejeicoes${consulta({ pagina, tamanho: 50 })}`)
 
 // ---------- Consolidação ----------
+/** O nome de cada unidade de mídia, que a API manda em código. */
+export const NOME_DA_UNIDADE: Record<string, string> = { INSERCAO: 'Inserções', CPM: 'CPM (mil impressões)', APLICACAO: 'Aplicações' }
+
 export type LinhaMidia = {
   aproveitamentoId?: number
   veiculo?: string
