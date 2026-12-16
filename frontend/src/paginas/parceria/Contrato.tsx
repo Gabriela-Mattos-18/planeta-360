@@ -180,12 +180,13 @@ function Signatarios({ contrato, aoSalvar }: { contrato: DadosDoContrato; aoSalv
           <Campo rotulo="Cargo" maxLength={80} value={cargo} onChange={(evento) => setCargo(evento.target.value)} erro={erros.cargo} autoComplete="off" />
           <Campo rotulo="E-mail" type="email" maxLength={254} value={email} onChange={(evento) => setEmail(evento.target.value)} erro={erros.email} autoComplete="off" />
           {falha && <Aviso tipo="falha" titulo={falha} />}
-          <div className="flex gap-3">
-            <Botao type="submit" carregando={enviando}>
+          {/* Na coluna de 320 px os dois botões não cabem lado a lado: quebram de linha e ocupam a largura toda. */}
+          <div className="flex flex-wrap gap-3">
+            <Botao type="submit" carregando={enviando} className="flex-1">
               Salvar signatário
             </Botao>
             {atual && (
-              <Botao variante="secundario" onClick={() => editar(false)}>
+              <Botao variante="secundario" onClick={() => editar(false)} className="flex-1">
                 Cancelar
               </Botao>
             )}
