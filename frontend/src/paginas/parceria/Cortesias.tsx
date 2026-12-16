@@ -136,7 +136,8 @@ function ConteudoDeCortesias({ rbs }: { rbs: boolean }) {
                     { titulo: 'Quantidade', celula: (celula) => numero(celula.cota), classe: 'text-right' },
                     { titulo: 'Destinadas', celula: (celula) => numero(celula.destinadas), classe: 'text-right' },
                     { titulo: 'Disponíveis', celula: (celula) => <span className="font-bold">{numero(celula.disponiveis)}</span>, classe: 'text-right' },
-                    { titulo: 'Acesso', celula: (celula) => celula.acesso ?? '—' },
+                    // Sem largura mínima, no celular a coluna ficava com 75 px e o acesso quebrava palavra a palavra.
+                    { titulo: 'Acesso', celula: (celula) => celula.acesso ?? '—', classe: 'min-w-[200px]' },
                     { titulo: 'Shuttle', celula: (celula) => (celula.comShuttle ? 'Com shuttle' : '—') },
                   ]}
                 />
