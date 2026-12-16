@@ -1,5 +1,6 @@
 // Moldura das telas de acesso (Figma A01): cartão azul com o selo à esquerda e o formulário à direita. [ITEM-3]
 import type { ReactNode } from 'react'
+import { LogoPlaneta360 } from '../../componentes/LogoPlaneta360'
 
 export function MolduraAcesso({ titulo, children }: { titulo: ReactNode; children: ReactNode }) {
   return (
@@ -11,10 +12,13 @@ export function MolduraAcesso({ titulo, children }: { titulo: ReactNode; childre
       <div className="grid flex-1 gap-6 lg:grid-cols-[736fr_688fr]">
         <section className="padrao-diagonal flex flex-col justify-center gap-4 overflow-hidden rounded-[28px] bg-secao p-6 text-white sm:gap-5 sm:p-12">
           <div className="flex flex-col gap-3 sm:gap-[18px]">
-            <span className="grid size-[88px] place-items-center rounded-full bg-white sm:size-[140px]">
-              <img src="/logo-planeta-atlantida-2027.png" alt="Planeta Atlântida 2027" width={120} height={120} className="size-[76px] sm:size-[120px]" />
-            </span>
-            <p className="font-display text-[64px] leading-[0.92] tracking-[0.005em] uppercase sm:text-[104px]">Planeta 360</p>
+            {/* O selo da edição e a logo do portal: lado a lado no celular, um sobre o outro a partir de 640 px. */}
+            <div className="flex items-center gap-4 sm:flex-col sm:items-start sm:gap-6">
+              <span className="grid size-[72px] shrink-0 place-items-center rounded-full bg-white sm:size-[140px]">
+                <img src="/logo-planeta-atlantida-2027.png" alt="Planeta Atlântida 2027" width={120} height={120} className="size-[62px] sm:size-[120px]" />
+              </span>
+              <LogoPlaneta360 negativa className="h-auto w-[156px] sm:w-[340px]" />
+            </div>
             <p className="text-sm font-bold tracking-[0.16em] uppercase">Portal do Patrocinador</p>
           </div>
           <p className="text-sm leading-normal max-sm:hidden">

@@ -10,6 +10,7 @@ import { estadoAbaNaParceria } from './AbaFechada'
 import { Faq } from './Faq'
 import { Modal } from './Modal'
 import { GESTAO_RBS, SECOES, type Secao } from './secoes'
+import { LogoPlaneta360 } from './LogoPlaneta360'
 import { usarFocoPreso } from './usarFocoPreso'
 
 
@@ -277,10 +278,8 @@ export function Menu({ parceria, aberto, aoFechar, atlas }: PropsMenu) {
           Fechar <i className="ri-close-line text-lg" aria-hidden="true" />
         </button>
         <div>
-          <p className="font-display text-[56px] baixa:text-[44px] leading-[0.9] tracking-[-0.01em] whitespace-nowrap text-parceria uppercase">
-            Planeta 360
-          </p>
-          <p className="mt-1.5 text-[10px] font-bold tracking-[0.14em] text-texto-2 uppercase">
+          <LogoPlaneta360 emLinha className="w-full" />
+          <p className="mt-2 text-[10px] font-bold tracking-[0.14em] text-texto-2 uppercase">
             {rbs ? 'RBS · Gestão' : parceria?.vinculo === 'AGENCIA' ? 'Agência do patrocinador' : 'Patrocinador'}
           </p>
         </div>

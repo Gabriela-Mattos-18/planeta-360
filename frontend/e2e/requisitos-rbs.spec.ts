@@ -4,7 +4,7 @@
 //
 // Nada aqui muda número do Amarelo, do Roxo ou do Verde: quem precisa escrever cria uma marca de teste pela API, na pilha.
 import fs from 'node:fs'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import { entrar, entrarComo, novaMarcaDeTeste, parceriaDa, sessaoDaApi, sessaoDaApiComo } from './apoio.ts'
 
 const PDF_DE_EXEMPLO = '../backend/src/main/resources/dev/documentos/d13-circular-revogada.pdf'
@@ -633,6 +633,24 @@ test.describe('R6 a R8 · admin, identidade e pós-venda', () => {
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       await expect(page.locator('header img[data-emblema="2027"]'), aba).toHaveCount(0)
     }
+  })
+  test('[R7.1] a logo do Planeta 360 aparece no login, no menu e na página que não existe', async ({ page }) => {
+    // A logo oficial (public/logo-planeta-360.svg) entrou em 16/12/2026 no lugar do nome escrito. No menu, "PLANETA" e "360"
+    // ficam lado a lado, recortados do mesmo arquivo: o nome acessível fica no conjunto, e as imagens de dentro não têm texto.
+    const carregadas = (imagens: Locator) =>
+      imagens.evaluateAll((todas) => todas.length > 0 && todas.every((imagem) => (imagem as HTMLImageElement).complete && (imagem as HTMLImageElement).naturalWidth > 0))
+    await page.goto('/entrar')
+    const login = page.getByRole('img', { name: 'Planeta 360', exact: true })
+    await expect(login).toBeVisible()
+    await expect.poll(() => carregadas(login)).toBe(true)
+    await entrar(page, 'amarelo')
+    const menu = page.getByRole('complementary').getByRole('img', { name: 'Planeta 360', exact: true })
+    await expect(menu).toBeVisible()
+    await expect.poll(() => carregadas(menu.locator('img'))).toBe(true)
+    await page.goto('/endereco-que-nao-existe')
+    const aviso = page.getByRole('main').getByRole('img', { name: 'Planeta 360', exact: true })
+    await expect(aviso).toBeVisible()
+    await expect.poll(() => carregadas(aviso)).toBe(true)
   })
   test('[R8.1] a marca vê o anexo de pós-venda com o relatório disponibilizado', async ({ page }) => {
     const marca = await novaMarcaDeTeste('SUBCOTA')
