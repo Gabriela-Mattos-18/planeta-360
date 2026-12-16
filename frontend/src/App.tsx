@@ -1,9 +1,8 @@
 // Rotas do portal: acesso público, as oito seções da parceria e as telas de gestão da RBS. [ITEM-7]
 import type { ReactNode } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
-import { Aviso } from './componentes/Aviso'
-import { LinkBotao } from './componentes/Botao'
 import { Layout } from './componentes/Layout'
+import { TelaDeAviso } from './componentes/TelaDeAviso'
 import { SECOES, type ChaveSecao } from './componentes/secoes'
 import { Ativar } from './paginas/acesso/Ativar'
 import { Login } from './paginas/acesso/Login'
@@ -50,21 +49,6 @@ function Inicio() {
   const { usuario, carregando } = useSessao()
   if (carregando) return <TelaCarregando />
   return <Navigate to={usuario ? telaInicial(usuario) : '/entrar'} replace />
-}
-
-function TelaAviso({ titulo, texto }: { titulo: string; texto: string }) {
-  return (
-    <div className="grid min-h-screen place-items-center p-8">
-      <div className="flex max-w-lg flex-col items-start gap-4">
-        <Aviso tipo="restrito" titulo={titulo}>
-          {texto}
-        </Aviso>
-        <LinkBotao to="/" variante="secundario">
-          Voltar para a tela inicial
-        </LinkBotao>
-      </div>
-    </div>
-  )
 }
 
 export function App() {
@@ -121,7 +105,8 @@ export function App() {
       <Route
         path="/sem-parceria"
         element={
-          <TelaAviso
+          <TelaDeAviso
+            icone="ri-link-unlink"
             titulo="Nenhuma parceria vinculada"
             texto="Seu e-mail ainda não está ligado a uma parceria ativa. Fale com o time B2B da RBS."
           />
@@ -129,7 +114,7 @@ export function App() {
       />
       <Route
         path="*"
-        element={<TelaAviso titulo="Página não encontrada" texto="Confira o endereço ou volte para a tela inicial." />}
+        element={<TelaDeAviso titulo="Página não encontrada" texto="Confira o endereço ou volte para a tela inicial." />}
       />
     </Routes>
   )

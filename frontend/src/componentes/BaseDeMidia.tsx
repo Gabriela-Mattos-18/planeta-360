@@ -15,6 +15,7 @@ import {
   type FiltrosDeMidia,
   type LinhaDeMidia,
 } from '../api/midia'
+import { NOME_DA_UNIDADE } from '../api/resultados'
 import { useDados } from '../api/useDados'
 import { numero } from '../util/formatar'
 import { Aviso } from './Aviso'
@@ -28,8 +29,6 @@ import { Modal } from './Modal'
 import { Tabela } from './Tabela'
 
 const VisualizadorDePdf = lazy(() => import('../paginas/parceria/VisualizadorDeContrato'))
-
-const UNIDADES: Record<string, string> = { INSERCAO: 'Inserções', CPM: 'CPM (mil impressões)', APLICACAO: 'Aplicações' }
 
 /** O comprovante aberto na tela (M5): imagem direto, PDF no leitor; o resto só baixa. */
 function Comprovante({ item }: { item: { arquivoId: number; nome: string; tipo: string } }) {
@@ -226,7 +225,7 @@ export function BaseDeMidia(props: Props) {
                 {base.totais.map((total) => (
                   <li key={total.unidade} className="grid items-center gap-x-6 gap-y-1 sm:grid-cols-[260px_1fr]">
                     <p className="text-sm">
-                      <span className="font-semibold">{UNIDADES[total.unidade] ?? total.unidade}</span>
+                      <span className="font-semibold">{NOME_DA_UNIDADE[total.unidade] ?? total.unidade}</span>
                       <span className="text-texto-2">
                         {' '}
                         {/* Com um mês escolhido, o contratado continua sendo o da campanha inteira (rodada H2): a frase diz isso. */}
@@ -242,7 +241,7 @@ export function BaseDeMidia(props: Props) {
                         {total.impacto !== null && <> · {numero(total.impacto)} de impacto</>}
                       </span>
                     </p>
-                    <Barra valor={total.percentual} rotulo={`Entregue sobre o contratado em ${UNIDADES[total.unidade] ?? total.unidade}`} />
+                    <Barra valor={total.percentual} rotulo={`Entregue sobre o contratado em ${NOME_DA_UNIDADE[total.unidade] ?? total.unidade}`} />
                   </li>
                 ))}
               </ul>
@@ -259,7 +258,7 @@ export function BaseDeMidia(props: Props) {
                     aoClicar={(grupo) => (resumo === 'marca' ? setParceriaId(grupo.chave) : setVeiculo(grupo.nome))}
                     colunas={[
                       { titulo: resumo === 'marca' ? 'Marca' : 'Veículo', celula: (grupo) => <span className="font-semibold">{grupo.nome}</span> },
-                      { titulo: 'Unidade', celula: (grupo) => UNIDADES[grupo.unidade] ?? grupo.unidade },
+                      { titulo: 'Unidade', celula: (grupo) => NOME_DA_UNIDADE[grupo.unidade] ?? grupo.unidade },
                       { titulo: mes ? 'Contratado (campanha)' : 'Contratado', celula: (grupo) => numero(grupo.previsto), classe: 'text-right' },
                       { titulo: 'Entregue', celula: (grupo) => numero(grupo.exibido), classe: 'text-right' },
                       { titulo: 'Entrega', celula: (grupo) => <Barra valor={grupo.percentual} rotulo="Entregue sobre o contratado" /> },

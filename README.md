@@ -294,7 +294,7 @@ Opções: `--split` (`ajuste`, `reserva` ou `todos`), `--categoria`, `--casos`, 
   - Pós-venda: o texto, o aftermovie, o clipping, a audiência por veículo e os links dos posts entram; as fotos da edição entram como link de um álbum, não como galeria. Parceria encerrada não recebe pós-venda (o Amarelo de 2026, na amostra).
   - Pesquisa: a RBS abre a pesquisa pela tela, mas não há prazo para as perguntas (a tabela não tem a coluna).
   - Arquivos: `.doc`, `.xls` e `.ppt` entram se não tiverem macro VBA. A macro antiga do Excel (XLM) não é detectável pela leitura do diretório, e a macro dentro de `.docx`, `.xlsx` e `.pptx` não é conferida.
-  - Identidade visual: o emblema de 2027 está no login e nos cabeçalhos, no sistema do Figma; as cores e fontes oficiais esperam a RBS.
+  - Identidade visual: a logo oficial do Planeta 360 está no login, no menu, na barra do celular e nas telas de aviso; o emblema de 2027 fica só no login. As cores e fontes oficiais esperam a RBS.
   - A cota do Roxo segue o texto da RBS (Subcota G); o PDF do plano dele diz "Cota Apresenta", e o anexo do kit (D07) segue o PDF.
 - Relatório montado pelo Atlas: ligado nos perfis `dev` e `demo` e desligado no padrão (`ATLAS_RELATORIO`). No texto do relatório o modelo não escreve número nem data (nem por extenso): os números vêm do servidor, com a origem em "Referências", no fim do documento.
 - Atlas com o modelo de linguagem: testado contra um servidor falso e com a chave de verdade do OpenCode Go. Para decidir com a equipe: os termos de uso do OpenCode, que falam em uso interno de quem assina, e o acordo de retenção zero do DeepSeek no Go, que vale até 30/11/2026 e é renovado mês a mês.

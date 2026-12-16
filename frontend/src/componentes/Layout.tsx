@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Outlet } from 'react-router'
 import type { ParceriaResumo } from '../api/tipos'
 import { useSessao } from '../sessao/Sessao'
+import { LogoPlaneta360 } from './LogoPlaneta360'
 import { Menu } from './Menu'
 
 export function Layout({ parceria, contexto }: { parceria: ParceriaResumo | null; contexto?: unknown }) {
@@ -17,7 +18,7 @@ export function Layout({ parceria, contexto }: { parceria: ParceriaResumo | null
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-borda bg-white px-4 py-2.5 lg:hidden print:hidden">
-        <p className="truncate font-display text-[28px] leading-none text-parceria uppercase">Planeta 360</p>
+        <LogoPlaneta360 emLinha className="w-[180px] min-w-0" />
         <button
           type="button"
           aria-expanded={menuAberto}

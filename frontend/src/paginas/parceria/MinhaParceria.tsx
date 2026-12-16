@@ -4,7 +4,7 @@
 import { Link, useNavigate } from 'react-router'
 import { ErroApi } from '../../api/cliente'
 import { listarEntregas, type Entrega } from '../../api/materiais'
-import { obterConsolidacao, obterPesquisa, obterRelatorio, type Relatorio } from '../../api/resultados'
+import { NOME_DA_UNIDADE, obterConsolidacao, obterPesquisa, obterRelatorio, type Relatorio } from '../../api/resultados'
 import { useDados } from '../../api/useDados'
 import { estadoDaAba } from '../../componentes/AbaFechada'
 import { LinhaArquivo } from '../../componentes/Arquivo'
@@ -175,11 +175,16 @@ export function MinhaParceria() {
             {consolidacao.dado.midia.porUnidade.length > 0 && (
               <Link to={`${base}/midia`} viewTransition data-secao="midia" className="group flex flex-col gap-2 rounded-2xl border border-borda p-5 transition-shadow hover:shadow-menu">
                 <span className="texto-sobretitulo text-texto-2">Mídia entregue</span>
-                {consolidacao.dado.midia.porUnidade.map((linha) => (
-                  <div key={linha.unidade} className="flex flex-col gap-1">
-                    <Barra valor={linha.percentual} rotulo={`Mídia entregue em ${linha.unidade}`} />
-                  </div>
-                ))}
+                {/* Uma barra por unidade (inserções, CPM): sem o nome em cima, as duas pareciam a mesma medida repetida. */}
+                {consolidacao.dado.midia.porUnidade.map((linha) => {
+                  const unidade = NOME_DA_UNIDADE[linha.unidade] ?? linha.unidade
+                  return (
+                    <div key={linha.unidade} className="flex flex-col gap-0.5">
+                      <span className="text-xs font-medium text-texto-2">{unidade}</span>
+                      <Barra valor={linha.percentual} rotulo={`Mídia entregue em ${unidade}`} />
+                    </div>
+                  )
+                })}
                 <span className="text-[13px] font-semibold text-secao-texto group-hover:underline">Ver por veículo e formato →</span>
               </Link>
             )}

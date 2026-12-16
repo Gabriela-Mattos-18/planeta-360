@@ -22,6 +22,7 @@ import { obterConsolidacao } from '../../api/resultados'
 import { useDados } from '../../api/useDados'
 import { Aviso } from '../../componentes/Aviso'
 import { Botao } from '../../componentes/Botao'
+import { Confirmacao } from '../../componentes/Confirmacao'
 import { CabecalhoSecao } from '../../componentes/CabecalhoSecao'
 import { LeituraDoAtlas } from '../../componentes/LeituraDoAtlas'
 import { Campo } from '../../componentes/Campo'
@@ -69,6 +70,7 @@ export function Importacao() {
   const [editando, setEditando] = useState<LinhaDaImportacao | null>(null)
   const [ocupado, setOcupado] = useState<string | null>(null)
   const [falha, setFalha] = useState<string | null>(null)
+  const [confirmandoRetirada, setConfirmandoRetirada] = useState(false)
   const importacao = dados.dado
 
   // Enquanto lê, a tela consulta a cada 2 s (a única exceção à regra de "atualiza ao voltar para a aba").
@@ -199,14 +201,25 @@ export function Importacao() {
             <Botao
               variante="secundario"
               carregando={ocupado === 'retirar'}
-              onClick={() => {
-                if (window.confirm('Retirar esta importação? As linhas que ela gravou saem da base. Para corrigir, importe de novo.'))
-                  void agir('retirar', () => retirarImportacao(id), 'Importação retirada.')
-              }}
+              onClick={() => setConfirmandoRetirada(true)}
             >
               Retirar importação
             </Botao>
           </div>
+          <Confirmacao
+            aberto={confirmandoRetirada}
+            titulo="Retirar esta importação?"
+            confirmar="Retirar importação"
+            icone="ri-delete-bin-line"
+            aoConfirmar={() => {
+              // O modal fecha na hora; o "Retirar importação" da tela gira até a API responder.
+              setConfirmandoRetirada(false)
+              void agir('retirar', () => retirarImportacao(id), 'Importação retirada.')
+            }}
+            aoFechar={() => setConfirmandoRetirada(false)}
+          >
+            <p>As linhas que ela gravou saem da base. Para corrigir, importe de novo.</p>
+          </Confirmacao>
         </Cartao>
       )}
 

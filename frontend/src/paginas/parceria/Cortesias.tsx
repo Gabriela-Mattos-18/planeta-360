@@ -25,6 +25,7 @@ import { useDados } from '../../api/useDados'
 import { AvisoAbaFechada, estadoAbaNaParceria } from '../../componentes/AbaFechada'
 import { Aviso } from '../../componentes/Aviso'
 import { Botao } from '../../componentes/Botao'
+import { Confirmacao } from '../../componentes/Confirmacao'
 import { CabecalhoSecao } from '../../componentes/CabecalhoSecao'
 import { Campo, focarPrimeiroErro } from '../../componentes/Campo'
 import { Barra } from '../../componentes/Barra'
@@ -135,7 +136,8 @@ function ConteudoDeCortesias({ rbs }: { rbs: boolean }) {
                     { titulo: 'Quantidade', celula: (celula) => numero(celula.cota), classe: 'text-right' },
                     { titulo: 'Destinadas', celula: (celula) => numero(celula.destinadas), classe: 'text-right' },
                     { titulo: 'Disponíveis', celula: (celula) => <span className="font-bold">{numero(celula.disponiveis)}</span>, classe: 'text-right' },
-                    { titulo: 'Acesso', celula: (celula) => celula.acesso ?? '—' },
+                    // Sem largura mínima, no celular a coluna ficava com 75 px e o acesso quebrava palavra a palavra.
+                    { titulo: 'Acesso', celula: (celula) => celula.acesso ?? '—', classe: 'min-w-[200px]' },
                     { titulo: 'Shuttle', celula: (celula) => (celula.comShuttle ? 'Com shuttle' : '—') },
                   ]}
                 />
@@ -292,18 +294,21 @@ function FormularioDeDestinacao({
 function DestinacoesFeitas({ cortesias, rbs, aoMudar }: { cortesias: DadosDeCortesias; rbs: boolean; aoMudar: () => void }) {
   const parceria = useParceria()
   const [editando, setEditando] = useState<{ celula: CelulaCortesia; destinacao: Destinacao } | null>(null)
+  const [retirando, setRetirando] = useState<{ celula: CelulaCortesia; destinacao: Destinacao } | null>(null)
   const [falha, setFalha] = useState<string | null>(null)
   const linhas = cortesias.cotas.flatMap((celula) => celula.destinacoes.map((destinacao) => ({ celula, destinacao })))
   const travada = !rbs && cortesias.prazoEncerrado
 
-  async function retirar(celula: CelulaCortesia, destinacao: Destinacao) {
-    if (!window.confirm(`Retirar ${numero(destinacao.quantidade)} de ${nomeDaCelula(celula.setor, celula.dia)} destinadas a ${destinacao.destinatario}?`)) return
+  async function retirar() {
+    if (!retirando) return
     setFalha(null)
     try {
-      await retirarDestinacao(parceria.id, destinacao.id)
+      await retirarDestinacao(parceria.id, retirando.destinacao.id)
       aoMudar()
     } catch (erro) {
       setFalha(erro instanceof ErroApi ? erro.message : 'Não foi possível retirar a destinação.')
+    } finally {
+      setRetirando(null)
     }
   }
 
@@ -334,7 +339,7 @@ function DestinacoesFeitas({ cortesias, rbs, aoMudar }: { cortesias: DadosDeCort
                     type="button"
                     className="text-[#c8203f] hover:underline"
                     aria-label={`Retirar a destinação de ${linha.destinacao.destinatario}`}
-                    onClick={() => retirar(linha.celula, linha.destinacao)}
+                    onClick={() => setRetirando(linha)}
                   >
                     Retirar
                   </button>
@@ -344,6 +349,22 @@ function DestinacoesFeitas({ cortesias, rbs, aoMudar }: { cortesias: DadosDeCort
         ]}
       />
       {editando && <EdicaoDeDestinacao {...editando} aoFechar={() => setEditando(null)} aoSalvar={() => (setEditando(null), aoMudar())} />}
+      <Confirmacao
+        aberto={retirando !== null}
+        titulo="Retirar esta destinação?"
+        confirmar="Retirar destinação"
+        icone="ri-delete-bin-line"
+        aoConfirmar={retirar}
+        aoFechar={() => setRetirando(null)}
+      >
+        {retirando && (
+          <p>
+            {numero(retirando.destinacao.quantidade)} {retirando.destinacao.quantidade === 1 ? 'ingresso' : 'ingressos'} de{' '}
+            {nomeDaCelula(retirando.celula.setor, retirando.celula.dia)} destinados a{' '}
+            <span className="font-semibold text-tinta">{retirando.destinacao.destinatario}</span> voltam para as disponíveis.
+          </p>
+        )}
+      </Confirmacao>
     </Cartao>
   )
 }

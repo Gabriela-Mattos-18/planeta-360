@@ -154,7 +154,8 @@ function Formulario({ aoFechar, aoCriar, eventos }: Omit<Props, 'aberto'>) {
             <Campo rotulo="Segmento (opcional)" value={segmento} onChange={(evento) => setSegmento(evento.target.value)} />
           </div>
         )}
-        <div className="grid gap-4 sm:grid-cols-3">
+        {/* A edição tem o nome mais longo ("Planeta Atlântida 2027"): em três colunas iguais ele saía cortado. */}
+        <div className="grid gap-4 sm:grid-cols-[minmax(0,5fr)_minmax(0,3fr)_minmax(0,4fr)]">
           <Seletor rotulo="Edição" value={eventoId} onChange={(evento) => setEventoId(evento.target.value)} erro={erros.eventoId}>
             {eventos.map((item) => (
               <option key={item.id} value={item.id}>

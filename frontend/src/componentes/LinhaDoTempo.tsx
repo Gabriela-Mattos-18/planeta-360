@@ -1,6 +1,7 @@
 // Linha do tempo do histórico: quem fez o quê e quando, da ação mais nova para a mais antiga. [ITEM-4] [HISTORICO]
 import { useState } from 'react'
 import { NOMES_ACAO, type ItemHistorico } from '../api/materiais'
+import { NOME_COTA } from './Menu'
 import { SECOES } from './secoes'
 import { nomeStatus } from './Status'
 import { dataHora } from '../util/formatar'
@@ -38,6 +39,24 @@ function semCodigoDeAba(texto: string) {
     const secao = SECOES.find((item) => item.aba === codigo)
     return secao ? `(aba ${secao.nome})` : trecho
   })
+}
+
+// Prazos e documentos gravam o alcance e a cota em código no detalhe ("COTA · SUBCOTA_G · documento 4"); a linha antiga não muda,
+// então a tela traduz na hora de mostrar ("Alcance: cota Subcota G · documento 4").
+const ALCANCES: Record<string, string> = { GLOBAL: 'toda a edição', COTA: 'cota', PARCERIA: 'a parceria' }
+
+function detalheParaLer(item: ItemHistorico, detalhe: string) {
+  const texto = semCodigoDeAba(detalhe)
+  if (item.entidade !== 'prazo' && item.entidade !== 'documento') return texto
+  const [alcance, ...resto] = texto.split(' · ')
+  if (!ALCANCES[alcance]) return texto
+  const cota = alcance === 'COTA' && resto[0] && resto[0] in NOME_COTA ? NOME_COTA[resto.shift() as keyof typeof NOME_COTA] : null
+  return [`Alcance: ${ALCANCES[alcance]}${cota ? ` ${cota}` : ''}`, ...resto].join(' · ')
+}
+
+/** "Equipe B2B RBS (RBS)" repetia a RBS: o "(RBS)" só entra quando o nome ainda não diz. */
+function quemFez(usuario: NonNullable<ItemHistorico['usuario']>) {
+  return usuario.perfil === 'ADMIN_RBS' && !/\bRBS\b/.test(usuario.nome) ? `${usuario.nome} (RBS)` : usuario.nome
 }
 
 function mudanca(item: ItemHistorico) {
@@ -123,9 +142,9 @@ export function LinhaDoTempo({ itens, comParceria = false, tudo = false }: { ite
                 {mudanca(item) && <span className="font-semibold"> · {mudanca(item)}</span>}
                 {item.statusJunto && <span className="font-semibold text-texto-2"> · status {item.statusJunto}</span>}
               </p>
-              {item.detalhe && <p className="mt-0.5 [overflow-wrap:anywhere]">{semCodigoDeAba(item.detalhe)}</p>}
+              {item.detalhe && <p className="mt-0.5 [overflow-wrap:anywhere]">{detalheParaLer(item, item.detalhe)}</p>}
               <p className="mt-0.5 text-xs font-medium text-texto-2">
-                {item.usuario ? `${item.usuario.nome}${item.usuario.perfil === 'ADMIN_RBS' ? ' (RBS)' : ''}` : 'Sistema ou e-mail desconhecido'} ·{' '}
+                {item.usuario ? quemFez(item.usuario) : 'Sistema ou e-mail desconhecido'} ·{' '}
                 {dataHora(item.ocorridoEm)}
                 {item.ip && ` · IP ${item.ip}`}
               </p>
