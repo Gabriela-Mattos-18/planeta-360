@@ -56,7 +56,8 @@ async function itensDoMenuCobertos(page: Page, largura: number, aceitaPista = fa
   const resultado = await nav.evaluate((menu, aceita) => {
     // Com a pista "Role para ver mais" à vista, o item abaixo está escondido de propósito, e a pessoa sabe que pode rolar.
     // Só vale para a RBS, que tem os atalhos de gestão e as oito seções: o menu da marca tem de caber inteiro.
-    const pista = menu.querySelector('[data-mais-abaixo]')
+    // A pista fica logo abaixo da lista, fora dela, no mesmo painel do menu.
+    const pista = menu.closest('aside')?.querySelector('[data-mais-abaixo]') ?? null
     const comPista = aceita && pista !== null && pista.getBoundingClientRect().height > 0
     const caixa = menu.getBoundingClientRect()
     const fim = Math.min(caixa.bottom, window.innerHeight)

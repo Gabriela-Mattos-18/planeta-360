@@ -287,7 +287,12 @@ export function Menu({ parceria, aberto, aoFechar, atlas }: PropsMenu) {
 
         <ChipConta usuario={usuario} parceria={parceria} />
 
-        <nav ref={navRef} className="-mx-1 mt-5 baixa:mt-3 flex-1 overflow-y-auto px-1" aria-label="Menu principal">
+        {/* Com mais itens abaixo, o fim da lista esmaece em vez de cortar o item pela metade. */}
+        <nav
+          ref={navRef}
+          className={`-mx-1 mt-5 baixa:mt-3 flex-1 overflow-y-auto px-1 ${maisAbaixo ? '[mask-image:linear-gradient(to_bottom,#000_calc(100%-32px),transparent)]' : ''}`}
+          aria-label="Menu principal"
+        >
           {rbs && (
             <>
               <ul className="flex flex-col gap-1" data-secao="neutro">
@@ -313,18 +318,14 @@ export function Menu({ parceria, aberto, aoFechar, atlas }: PropsMenu) {
               ))}
             </ul>
           )}
-          {/* Quando o menu não cabe (a RBS com uma parceria aberta), a pista mostra que há itens abaixo (U01). Não recebe
-              clique: o item que está por baixo dela continua clicável. */}
-          {maisAbaixo && (
-            <p
-              data-mais-abaixo
-              aria-hidden="true"
-              className="pointer-events-none sticky bottom-0 -mt-8 bg-gradient-to-t from-white via-white/90 to-transparent pt-6 pb-1 text-center text-[11px] font-semibold text-texto-2"
-            >
-              Role para ver mais <i className="ri-arrow-down-line" />
-            </p>
-          )}
         </nav>
+        {/* Quando o menu não cabe (a RBS com uma parceria aberta), a pista mostra que há itens abaixo (U01). Ela fica fora da
+            lista, numa linha própria: por cima dos itens, ela cobria pela metade o último que aparecia. */}
+        {maisAbaixo && (
+          <p data-mais-abaixo aria-hidden="true" className="flex items-center justify-center gap-1 border-t border-borda pt-1.5 text-[11px] font-semibold text-texto-2">
+            Role para ver mais <i className="ri-arrow-down-line" />
+          </p>
+        )}
 
         <div className="mt-4 baixa:mt-3 flex flex-col gap-4 baixa:gap-3">
           <BotaoAtlas destino={atlas} />
