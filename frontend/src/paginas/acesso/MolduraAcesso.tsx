@@ -3,19 +3,21 @@ import type { ReactNode } from 'react'
 
 export function MolduraAcesso({ titulo, children }: { titulo: ReactNode; children: ReactNode }) {
   return (
-    <div data-secao="parceria" className="flex min-h-screen flex-col gap-6 p-8">
+    // No celular o cartão encolhe (selo, nome e margens menores) para o formulário aparecer sem tanta rolagem; com o nome em
+    // 104 px, "PLANETA" passava da borda do cartão.
+    <div data-secao="parceria" className="flex min-h-screen flex-col gap-4 p-4 sm:gap-6 sm:p-8">
       <p className="texto-sobretitulo text-texto-2">Planeta 360 / Acesso</p>
 
       <div className="grid flex-1 gap-6 lg:grid-cols-[736fr_688fr]">
-        <section className="padrao-diagonal flex flex-col justify-center gap-5 overflow-hidden rounded-[28px] bg-secao p-12 text-white">
-          <div className="flex flex-col gap-[18px]">
-            <span className="grid size-[140px] place-items-center rounded-full bg-white">
-              <img src="/logo-planeta-atlantida-2027.png" alt="Planeta Atlântida 2027" width={120} height={120} />
+        <section className="padrao-diagonal flex flex-col justify-center gap-4 overflow-hidden rounded-[28px] bg-secao p-6 text-white sm:gap-5 sm:p-12">
+          <div className="flex flex-col gap-3 sm:gap-[18px]">
+            <span className="grid size-[88px] place-items-center rounded-full bg-white sm:size-[140px]">
+              <img src="/logo-planeta-atlantida-2027.png" alt="Planeta Atlântida 2027" width={120} height={120} className="size-[76px] sm:size-[120px]" />
             </span>
-            <p className="font-display text-[104px] leading-[0.92] tracking-[0.005em] uppercase">Planeta 360</p>
+            <p className="font-display text-[64px] leading-[0.92] tracking-[0.005em] uppercase sm:text-[104px]">Planeta 360</p>
             <p className="text-sm font-bold tracking-[0.16em] uppercase">Portal do Patrocinador</p>
           </div>
-          <p className="text-sm leading-normal">
+          <p className="text-sm leading-normal max-sm:hidden">
             Materiais, prazos, resultados e documentos.
             <br />
             Cada patrocinador visualiza apenas a sua empresa.
@@ -23,8 +25,8 @@ export function MolduraAcesso({ titulo, children }: { titulo: ReactNode; childre
           <p className="text-sm leading-normal">Sem acesso? Confirme com a RBS qual e-mail foi liberado.</p>
         </section>
 
-        <section className="flex flex-col items-center justify-center gap-6 p-6">
-          <h1 className="max-w-[532px] text-center font-display text-[56px] leading-[0.92] tracking-[0.005em] text-secao uppercase">
+        <section className="flex flex-col items-center justify-center gap-6 py-2 sm:p-6">
+          <h1 className="max-w-[532px] text-center font-display text-[44px] leading-[0.92] sm:text-[56px] tracking-[0.005em] text-secao uppercase">
             {titulo}
           </h1>
           {children}
