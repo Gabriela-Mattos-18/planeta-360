@@ -6,9 +6,8 @@ import { useOutletContext, useParams } from 'react-router'
 import { ErroApi } from '../../api/cliente'
 import { obterParceria, paraResumo } from '../../api/parcerias'
 import type { ParceriaResumo } from '../../api/tipos'
-import { Aviso } from '../../componentes/Aviso'
-import { LinkBotao } from '../../componentes/Botao'
 import { Layout } from '../../componentes/Layout'
+import { TelaDeAviso } from '../../componentes/TelaDeAviso'
 import { TelaCarregando, useSessao } from '../../sessao/Sessao'
 
 type Contexto = { parceria: ParceriaResumo; recarregar: () => void }
@@ -79,16 +78,10 @@ export function ContextoParceria() {
   if (!parceria) {
     // [ISOLAMENTO] Parceria de outra marca e parceria inexistente recebem a mesma resposta.
     return (
-      <div className="grid min-h-screen place-items-center p-8">
-        <div className="flex max-w-lg flex-col items-start gap-4">
-          <Aviso tipo="restrito" titulo="Parceria não encontrada">
-            {erro ?? 'Confira o endereço ou volte para a tela inicial. Cada patrocinador vê apenas a própria parceria.'}
-          </Aviso>
-          <LinkBotao to="/" variante="secundario">
-            Voltar para a tela inicial
-          </LinkBotao>
-        </div>
-      </div>
+      <TelaDeAviso
+        titulo="Parceria não encontrada"
+        texto={erro ?? 'Confira o endereço ou volte para a tela inicial. Cada patrocinador vê apenas a própria parceria.'}
+      />
     )
   }
   return <Layout parceria={parceria} contexto={{ parceria, recarregar } satisfies Contexto} />
