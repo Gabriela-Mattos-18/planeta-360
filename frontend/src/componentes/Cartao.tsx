@@ -14,7 +14,8 @@ export function Cartao({ titulo, extra, children, className = '' }: PropsCartao)
   return (
     <section className={`rounded-[20px] border border-borda bg-white p-6 ${className}`}>
       {(titulo || extra) && (
-        <div className="mb-4 flex items-center justify-between gap-4">
+        // Quando o título e o extra não cabem na mesma linha (no celular), o extra desce para a linha de baixo.
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
           {titulo && <h2 className="texto-titulo">{titulo}</h2>}
           {extra}
         </div>
