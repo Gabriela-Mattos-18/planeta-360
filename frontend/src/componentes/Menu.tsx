@@ -13,7 +13,7 @@ import { GESTAO_RBS, SECOES, type Secao } from './secoes'
 import { usarFocoPreso } from './usarFocoPreso'
 
 
-const NOME_COTA: Record<ParceriaResumo['cota']['codigo'], string> = {
+export const NOME_COTA: Record<ParceriaResumo['cota']['codigo'], string> = {
   MASTER: 'Master',
   SUBCOTA_G: 'Subcota G',
   SUBCOTA: 'Subcota',
